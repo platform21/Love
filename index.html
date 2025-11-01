@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالتي إليك</title>
+    <style>
+        /* التصميم العام */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8a2be2, #ff69b4);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 500px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin: 20px 0;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin: 15px 0;
+            color: #ffd1dc;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        
+        /* تصميم صفحة كلمة المرور */
+        .password-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .password-input {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            width: 80%;
+            text-align: center;
+            outline: none;
+            background: rgba(255, 255, 255, 0.9);
+            color: #8a2be2;
+        }
+        
+        .unlock-btn {
+            padding: 12px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            background: #ff69b4;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .unlock-btn:hover {
+            background: #ff1493;
+            transform: scale(1.05);
+        }
+        
+        /* تصميم صفحة الوردة */
+        .flower-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .flower {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, #ff69b4, #ff1493);
+            border-radius: 50%;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.5s;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        .flower:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+        
+        .flower:after {
+            content: "🌸";
+            font-size: 4rem;
+        }
+        
+        /* تصميم صفحة رسالة الحب */
+        .letter-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .love-letter {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: right;
+            line-height: 1.8;
+        }
+        
+        .next-btn {
+            padding: 12px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            background: #8a2be2;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        
+        .next-btn:hover {
+            background: #6a0dad;
+            transform: scale(1.05);
+        }
+        
+        /* تصميم صفحة الموسيقى */
+        .music-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .music-player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* تصميم مشغل بيت كبير - أخضر */
+        .bet-kebeer {
+            background: linear-gradient(135deg, #a8e6a3, #4caf50);
+            color: #1b5e20;
+        }
+        
+        /* تصميم مشغل حلم بعيد - أحمر غامق */
+        .hlem-baeed {
+            background: linear-gradient(135deg, #d32f2f, #b71c1c);
+            color: #ffebee;
+        }
+        
+        .album-cover {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: rotate 10s linear infinite;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .bet-kebeer .album-cover {
+            background: linear-gradient(135deg, #c8e6c9, #66bb6a);
+            border: 3px solid #2e7d32;
+        }
+        
+        .hlem-baeed .album-cover {
+            background: linear-gradient(135deg, #ffcdd2, #ef5350);
+            border: 3px solid #c62828;
+        }
+        
+        .album-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .song-info {
+            margin: 2px 0;
+        }
+        
+        .song-title {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+        
+        .artist {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 3px;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        
+        .progress {
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 3px;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+        
+        .time-container {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 5px;
+        }
+        
+        .control-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .bet-kebeer .control-btn {
+            color: #1b5e20;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .hlem-baeed .control-btn {
+            color: #ffebee;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        
+        .control-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .couple-photo {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            border-radius: 20px;
+            margin: 15px auto 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            background: linear-gradient(135deg, #ff69b4, #8a2be2);
+        }
+        
+        .couple-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* --- CSS: تصميم زر التشغيل التلقائي --- */
+        .autoplay-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .autoplay-label {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 28px;
+        }
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+        }
+        input:checked + .slider {
+            background-color: #8a2be2;
+        }
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+        .slider.round {
+            border-radius: 34px;
+        }
+        .slider.round:before {
+            border-radius: 50%;
+        }
+        /* ------------------------------------ */
+
+        /* إخفاء الصفحات */
+        .page {
+            display: none;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        .error {
+            color: #ffcccc;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        /* تصميم رسالة لياسمينتي */
+        .yasmine-message {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+            border: 2px dashed #ffd1dc;
+        }
+        
+        .yasmine-message h3 {
+            font-size: 1.5rem;
+            color: #ffd1dc;
+            margin-bottom: 10px;
+        }
+        
+        .ribbon {
+            font-size: 2rem;
+            margin: 0 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container page active" id="password-page">
+        <div class="password-container">
+            <h1>أدخل كلمة المرور</h1>
+            <input type="password" class="password-input" id="password-input" placeholder="أدخل كلمة المرور هنا">
+            <button class="unlock-btn" id="unlock-btn">فتح</button>
+            <p class="error" id="password-error">كلمة المرور غير صحيحة، حاول مرة أخرى!</p>
+        </div>
+    </div>
+    
+    <div class="container page" id="flower-page">
+        <div class="flower-container">
+            <h2>انقري على الوردة</h2>
+            <div class="flower" id="flower"></div>
+        </div>
+    </div>
+    
+    <div class="container page" id="letter-page">
+        <div class="letter-container">
+            <h1>رسالتي إليك</h1>
+            <div class="love-letter">
+                <p>حبيبتي انتي اجمل حاجه حصلتلي ❤️
+كل يوم بحمد ربنا علي وجودك ف حياتي 🌸
+ضحكتك بتخلي قلبي يهدى من غير سبب 😍
+عيونك فيها راحة الدنيا كلها 💫
+كل كلامك بيطمن قلبي حتى لو بسيط 💌
+انتي مش بس حبيبتي انتي راحتي واماني 🤍
+كل لحظة معاكي بتعدي بسرعه من جمالها ⏳
+نفسي الوقت يقف واحنا سوا 💞
+وجودك بالنسبالي مش اختيار دا قدر 🕊️
+بحبك فوق كل الكلام اللي ممكن يتقال 💖</p>
+            </div>
+            <button class="next-btn" id="letter-next">التالي</button>
+        </div>
+    </div>
+    
+    <div class="container page" id="music-page">
+        <div class="music-container">
+            <h1>موسيقانا</h1>
+            
+            <div class="autoplay-container">
+                <label class="autoplay-label" for="autoplay-toggle">تشغيل تلقائي</label>
+                <label class="switch">
+                    <input type="checkbox" id="autoplay-toggle">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+            
+            <div class="music-player bet-kebeer">
+                <div class="album-cover">
+                    <img src="https://i.ytimg.com/vi/8ZHSIeyiTJk/hqdefault.jpg" alt="بيت كبير">
+                </div>
+                <div class="song-info">
+                    <div class="song-title">بيت كبير</div>
+                    <div class="artist">تامر عاشور</div>
+                </div>
+                <div class="progress-container" id="progress1">
+                    <div class="progress" id="progress-bar1"></div>
+                </div>
+                <div class="time-container">
+                    <span id="current-time1">0:00</span>
+                    <span id="duration1">0:00</span>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="play1">▶</button>
+                    <button class="control-btn" id="pause1">⏸</button>
+                    <button class="control-btn" id="restart1">↺</button>
+                </div>
+                <audio id="audio1" preload="metadata">
+                    <source src="بيت كبير.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            
+            <div class="music-player hlem-baeed">
+                <div class="album-cover">
+                    <img src="https://i.ytimg.com/vi/PgAqinUGdfU/hqdefault.jpg" alt="يا حلم بعيد">
+                </div>
+                <div class="song-info">
+                    <div class="song-title">يا حلم بعيد</div>
+                    <div class="artist">محمود العسيلي</div>
+                </div>
+                <div class="progress-container" id="progress2">
+                    <div class="progress" id="progress-bar2"></div>
+                </div>
+                <div class="time-container">
+                    <span id="current-time2">0:00</span>
+                    <span id="duration2">0:00</span>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="play2">▶</button>
+                    <button class="control-btn" id="pause2">⏸</button>
+                    <button class="control-btn" id="restart2">↺</button>
+                </div>
+                <audio id="audio2" preload="metadata">
+                    <source src="حلم بعيد.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+            
+            <div class="couple-photo">
+                <img src="https://i.postimg.cc/g2yS85R7/IMG-20250926-WA0019.jpg" alt="صورتنا معاً">
+            </div>
+            
+            <div class="yasmine-message">
+                <h3>لياسمينتي الحلوة <span class="ribbon">🎀</span></h3>
+                <p>بحبك يا فنانه متزعليش 🫂</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const passwordPage = document.getElementById('password-page');
+        const flowerPage = document.getElementById('flower-page');
+        const letterPage = document.getElementById('letter-page');
+        const musicPage = document.getElementById('music-page');
+        
+        const passwordInput = document.getElementById('password-input');
+        const unlockBtn = document.getElementById('unlock-btn');
+        const passwordError = document.getElementById('password-error');
+        
+        const flower = document.getElementById('flower');
+        const letterNext = document.getElementById('letter-next');
+        
+        // --- JS: عنصر التشغيل التلقائي ---
+        const autoplayToggle = document.getElementById('autoplay-toggle');
+        
+        // عناصر الموسيقى
+        const audio1 = document.getElementById('audio1');
+        const audio2 = document.getElementById('audio2');
+        
+        // الأغنية الأولى: بيت كبير
+        const play1 = document.getElementById('play1');
+        const pause1 = document.getElementById('pause1');
+        const restart1 = document.getElementById('restart1');
+        const progress1 = document.getElementById('progress1');
+        const progressBar1 = document.getElementById('progress-bar1');
+        const currentTime1 = document.getElementById('current-time1');
+        const duration1 = document.getElementById('duration1');
+        
+        // الأغنية الثانية: يا حلم بعيد
+        const play2 = document.getElementById('play2');
+        const pause2 = document.getElementById('pause2');
+        const restart2 = document.getElementById('restart2');
+        const progress2 = document.getElementById('progress2');
+        const progressBar2 = document.getElementById('progress-bar2');
+        const currentTime2 = document.getElementById('current-time2');
+        const duration2 = document.getElementById('duration2');
+        
+        // التحقق من كلمة المرور
+        unlockBtn.addEventListener('click', function() {
+            if (passwordInput.value.toUpperCase() === 'LOVE') {
+                passwordPage.classList.remove('active');
+                flowerPage.classList.add('active');
+                passwordError.style.display = 'none';
+            } else {
+                passwordError.style.display = 'block';
+            }
+        });
+        
+        passwordInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                unlockBtn.click();
+            }
+        });
+        
+        flower.addEventListener('click', function() {
+            flowerPage.classList.remove('active');
+            letterPage.classList.add('active');
+        });
+        
+        letterNext.addEventListener('click', function() {
+            letterPage.classList.remove('active');
+            musicPage.classList.add('active');
+        });
+        
+        function formatTime(seconds) {
+            if (isNaN(seconds)) return "0:00";
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+        }
+        
+        // تهيئة الأغنية الأولى: بيت كبير
+        let isPlaying1 = false;
+        let startTime1 = 20;
+        let endTime1 = 120;
+        const songDuration1 = endTime1 - startTime1;
+        
+        duration1.textContent = formatTime(songDuration1); 
+
+        play1.addEventListener('click', function() {
+            audio2.pause();
+            isPlaying2 = false;
+            
+            if (!isPlaying1) {
+                audio1.currentTime = startTime1;
+                audio1.play();
+                isPlaying1 = true;
+            } else {
+                audio1.play();
+                isPlaying1 = true;
+            }
+        });
+        
+        pause1.addEventListener('click', function() {
+            audio1.pause();
+            isPlaying1 = false;
+        });
+        
+        restart1.addEventListener('click', function() {
+            audio1.pause();
+            audio1.currentTime = startTime1;
+            isPlaying1 = false;
+            progressBar1.style.width = `0%`;
+            currentTime1.textContent = formatTime(0);
+        });
+        
+        audio1.addEventListener('timeupdate', function() {
+            if (audio1.currentTime >= endTime1) {
+                audio1.pause();
+                audio1.currentTime = startTime1;
+                isPlaying1 = false;
+                progressBar1.style.width = `0%`;
+                currentTime1.textContent = formatTime(0);
+                
+                if (autoplayToggle.checked) {
+                    play2.click();
+                }
+            }
+            
+            const progressPercent = ((audio1.currentTime - startTime1) / songDuration1) * 100;
+            progressBar1.style.width = `${progressPercent}%`;
+            currentTime1.textContent = formatTime(audio1.currentTime - startTime1);
+        });
+
+        let isDragging1 = false;
+        progress1.addEventListener('mousedown', (e) => {
+            isDragging1 = true;
+            seek(e, audio1, progress1, startTime1, songDuration1);
+            
+            const onMouseMove = (moveEvent) => {
+                if (isDragging1) {
+                    seek(moveEvent, audio1, progress1, startTime1, songDuration1);
+                }
+            };
+            const onMouseUp = () => {
+                isDragging1 = false;
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            };
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        });
+        
+        // تهيئة الأغنية الثانية: يا حلم بعيد
+        let isPlaying2 = false;
+        let startTime2 = 45;
+        
+        play2.addEventListener('click', function() {
+            audio1.pause();
+            isPlaying1 = false;
+            
+            if (!isPlaying2) {
+                audio2.currentTime = startTime2;
+                audio2.play();
+                isPlaying2 = true;
+            } else {
+                audio2.play();
+                isPlaying2 = true;
+            }
+        });
+        
+        pause2.addEventListener('click', function() {
+            audio2.pause();
+            isPlaying2 = false;
+        });
+        
+        restart2.addEventListener('click', function() {
+            audio2.pause();
+            audio2.currentTime = startTime2;
+            isPlaying2 = false;
+            progressBar2.style.width = `0%`;
+            currentTime2.textContent = formatTime(0);
+        });
+        
+        audio2.addEventListener('timeupdate', function() {
+            if (audio2.duration && isFinite(audio2.duration)) {
+                const songDuration2 = audio2.duration - startTime2;
+                const progressPercent = ((audio2.currentTime - startTime2) / songDuration2) * 100;
+                progressBar2.style.width = `${progressPercent}%`;
+                currentTime2.textContent = formatTime(audio2.currentTime - startTime2);
+                duration2.textContent = formatTime(songDuration2);
+            }
+        });
+
+        audio2.addEventListener('ended', function() {
+            isPlaying2 = false;
+            audio2.currentTime = startTime2;
+            progressBar2.style.width = `0%`;
+            currentTime2.textContent = formatTime(0);
+
+            if (autoplayToggle.checked) {
+                play1.click();
+            }
+        });
+
+        let isDragging2 = false;
+        progress2.addEventListener('mousedown', (e) => {
+            const songDuration2 = audio2.duration - startTime2;
+            if (isNaN(songDuration2) || !isFinite(songDuration2)) return;
+
+            isDragging2 = true;
+            seek(e, audio2, progress2, startTime2, songDuration2);
+            
+            const onMouseMove = (moveEvent) => {
+                if (isDragging2) {
+                    seek(moveEvent, audio2, progress2, startTime2, songDuration2);
+                }
+            };
+            const onMouseUp = () => {
+                isDragging2 = false;
+                document.removeEventListener('mousemove', onMouseMove);
+                document.removeEventListener('mouseup', onMouseUp);
+            };
+            document.addEventListener('mousemove', onMouseMove);
+            document.addEventListener('mouseup', onMouseUp);
+        });
+
+        function seek(e, audio, progressContainer, startTime, duration) {
+            e.preventDefault();
+            const rect = progressContainer.getBoundingClientRect();
+            const width = rect.width;
+            let clickX = e.clientX - rect.left;
+
+            if (clickX < 0) clickX = 0;
+            if (clickX > width) clickX = width;
+
+            const newTime = startTime + (clickX / width) * duration;
+            if (isFinite(newTime)) {
+                audio.currentTime = newTime;
+            }
+        }
+        
+        audio2.addEventListener('loadedmetadata', function() {
+            if (audio2.duration && isFinite(audio2.duration)) {
+                duration2.textContent = formatTime(audio2.duration - startTime2);
+            }
+        });
+
+        audio1.addEventListener('error', function(e) {
+            console.error("خطأ في تحميل الأغنية الأولى:", e);
+        });
+        audio2.addEventListener('error', function(e) {
+            console.error("خطأ في تحميل الأغنية الثانية:", e);
+        });
+    </script>
+</body>
+</html>
